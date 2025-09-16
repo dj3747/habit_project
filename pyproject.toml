@@ -3,11 +3,12 @@ name = "habit-project"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = name = "dj3747",email = "dj94911131@gmail.com"}
+    {name = "dj3747",email = "dj94911131@gmail.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "django (>=5.2.6,<6.0.0)"
 ]
 
 
