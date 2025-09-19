@@ -1,9 +1,4 @@
-from django.contrib.auth.models import (
-    AbstractBaseUser,
-    PermissionsMixin,
-    BaseUserManager,
-)
-
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 
 
@@ -15,7 +10,7 @@ class CustomUserManager(BaseUserManager):
         if not email:
             raise ValueError("У пользователя должен быть email")
         email = self.normalize_email(email)
-        user = self.model(email=email, **extra_fields) # Создаем пользователя
+        user = self.model(email=email, **extra_fields)  # Создаем пользователя
         user.set_password(password)
         user.save()
         return user

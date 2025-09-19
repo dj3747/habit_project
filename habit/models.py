@@ -1,6 +1,6 @@
-from django.db import models
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 
@@ -31,15 +31,11 @@ class Habit(models.Model):
     def clean(self):
         # Только одно из двух: награда или связанная привычка
         if self.reward and self.related_habit:
-            raise ValidationError(
-                _("Нельзя указывать и награду, и связанную привычку одновременно.")
-            )
+            raise ValidationError(_("Нельзя указывать и награду, и связанную привычку одновременно."))
 
         # Приятная привычка не может иметь награду или связь
         if self.is_pleasant and (self.reward or self.related_habit):
-            raise ValidationError(
-                _("Приятная привычка не может иметь награду или связанную привычку.")
-            )
+            raise ValidationError(_("Приятная привычка не может иметь награду или связанную привычку."))
 
         # Только приятные привычки могут быть связаны
         if self.related_habit and not self.related_habit.is_pleasant:
