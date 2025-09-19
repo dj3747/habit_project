@@ -12,8 +12,9 @@ class CustomUserAdmin(UserAdmin):
 
     add_fieldsets = UserAdmin.add_fieldsets + ((None, {"fields": ("telegram_chat_id",)}),)
 
-    list_display = ["email", "username", "is_staff", "telegram_chat_id"]
-    search_fields = ["email", "username", "telegram_chat_id"]
+    list_display = ["email", "is_staff", "telegram_chat_id"]
+    search_fields = ["email", "telegram_chat_id"]
+    ordering = ["email"]
 
 
 admin.site.register(CustomUser, CustomUserAdmin)
