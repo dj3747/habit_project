@@ -4,6 +4,8 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from .serializers import MyTokenObtainPairSerializer
 from .views import RegisterView
 
+app_name = "users"
+
 urlpatterns = [
     path("register/", RegisterView.as_view(), name="register"),
     path(
